@@ -333,6 +333,32 @@
     }
 
 
+
+    /* Project ringkas — tombol kondisional, preview hanya APK */
+    .project-card {
+      display: flex; align-items: center; gap: 15px; flex-wrap: wrap;
+      width: 100%; min-height: 64px; padding: 14px 16px;
+      border: 2px solid var(--border-light); border-radius: 1px;
+      color: var(--text); background: var(--bg);
+    }
+    .project-card > i { flex: 0 0 30px; font-size: 1.45rem; text-align: center; color: var(--accent); }
+    .project-card .project-copy { margin-right: auto; }
+    .project-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .project-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      min-height: 40px; padding: 8px 16px;
+      border: 2px solid var(--accent); border-radius: 1px;
+      color: var(--accent); background: transparent;
+      font-size: .82rem; font-weight: 900; letter-spacing: .03em; text-decoration: none;
+    }
+    .project-btn:hover { background: var(--accent); color: #04121a; }
+    .project-btn--primary { background: var(--accent); color: #04121a; }
+    .project-btn--primary:hover { background: transparent; color: var(--accent); }
+    @media (max-width: 640px) {
+      .project-actions { width: 100%; }
+      .project-btn { flex: 1; justify-content: center; }
+    }
+
     /* Nodvane — varian D: preview geser penuh, hanya Unduh APK */
     .nodvane-card {
       border: 2px solid var(--accent);
@@ -675,9 +701,6 @@
           <section class="work-section" aria-labelledby="projectsTitle">
             <p class="section-label" id="projectsTitle"><i class="ri-artboard-2-line" aria-hidden="true"></i> Project</p>
             <div class="project-list">
-              <a class="project-link" href="https://senshiner.github.io/tulung/" target="_blank" rel="noopener noreferrer"><i class="ri-tools-line" aria-hidden="true"></i><span class="project-copy"><strong>Tulung</strong><span>Alat pembantu open source.</span></span><i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
-              <a class="project-link" href="https://sender-chat-nine.vercel.app/" target="_blank" rel="noopener noreferrer"><i class="ri-robot-2-line" aria-hidden="true"></i><span class="project-copy"><strong>AiChatBot</strong><span>AI project chat</span></span><i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
-              <a class="project-link" href="https://budget-picker-jkt.vercel.app/" target="_blank" rel="noopener noreferrer"><i class="ri-wallet-3-line" aria-hidden="true"></i><span class="project-copy"><strong>Budget Picker JKT</strong><span>Web app pilihan budget Jakarta</span></span><i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
               <article class="nodvane-card" aria-label="Nodvane">
                 <div class="nodvane-head">
                   <img class="nodvane-icon" src="data:image/png;base64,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" alt="" width="52" height="52" />
@@ -700,15 +723,14 @@
                 </div>
                 <span class="nodvane-download" aria-disabled="true" title="APK belum diterbitkan"><i class="ri-download-2-line" aria-hidden="true"></i>Unduh APK &middot; segera</span>
               </article>
+              <article class="project-card" aria-label="Tulung"><i class="ri-tools-line" aria-hidden="true"></i><span class="project-copy"><strong>Tulung</strong><span>Alat pembantu open source.</span></span><span class="project-actions"><a class="project-btn project-btn--primary" href="https://senshiner.github.io/tulung/" target="_blank" rel="noopener noreferrer"><i class="ri-arrow-right-up-line" aria-hidden="true"></i>Go</a><a class="project-btn" href="https://github.com/senshiner/tulung" target="_blank" rel="noopener noreferrer"><i class="ri-github-fill" aria-hidden="true"></i>GitHub</a></span></article>
+              <article class="project-card" aria-label="Washinera"><i class="ri-whatsapp-line" aria-hidden="true"></i><span class="project-copy"><strong>Washinera</strong><span>WhatsApp bot</span></span><span class="project-actions"><a class="project-btn" href="https://github.com/senshiner/washinera" target="_blank" rel="noopener noreferrer"><i class="ri-github-fill" aria-hidden="true"></i>GitHub</a></span></article>
             </div>
           </section>
           <section class="work-section" aria-labelledby="univTitle">
             <p class="section-label" id="univTitle"><i class="ri-graduation-cap-line" aria-hidden="true"></i> Univ</p>
             <div class="project-list">
-              <a class="project-link" href="https://github.com/senshiner/spk-karir" target="_blank" rel="noopener noreferrer"><i class="ri-route-line" aria-hidden="true"></i><span class="project-copy"><strong>SPK Karir</strong><span>CBF + SAW</span></span><i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
-              <div class="project-link"><i class="ri-school-line" aria-hidden="true"></i><span class="project-copy"><strong>Website MTs Nurul Falah</strong><span>Website sekolah</span></span></div>
-              <div class="project-link"><i class="ri-image-line" aria-hidden="true"></i><span class="project-copy"><strong>Deteksi Karat Logam</strong><span>Segmentasi warna HSV</span></span></div>
-              <div class="project-link"><i class="ri-bar-chart-box-line" aria-hidden="true"></i><span class="project-copy"><strong>Palmer Penguins</strong><span>Machine Learning</span></span></div>
+              <article class="project-card" aria-label="AiChatBot"><i class="ri-robot-2-line" aria-hidden="true"></i><span class="project-copy"><strong>AiChatBot</strong><span>AI project chat</span></span><span class="project-actions"><a class="project-btn project-btn--primary" href="https://sender-chat-nine.vercel.app/" target="_blank" rel="noopener noreferrer"><i class="ri-play-circle-line" aria-hidden="true"></i>Demo</a><a class="project-btn" href="https://github.com/senshiner/AiChatBot" target="_blank" rel="noopener noreferrer"><i class="ri-github-fill" aria-hidden="true"></i>GitHub</a></span></article>
             </div>
           </section>
           <section class="work-section" aria-labelledby="ongoingTitle">
