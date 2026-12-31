@@ -332,6 +332,84 @@
       font-size: 1.1rem;
     }
 
+
+    /* Nodvane — varian D: preview geser penuh, hanya Unduh APK */
+    .nodvane-card {
+      border: 2px solid var(--accent);
+      background: var(--bg);
+      box-shadow: var(--shadow-sm);
+      padding: 18px 16px 16px;
+    }
+    .nodvane-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .nodvane-icon { width: 52px; height: 52px; border-radius: 12px; flex: 0 0 auto; }
+    .nodvane-title { min-width: 0; margin-right: auto; }
+    .nodvane-title strong { display: block; font-size: 1.12rem; font-weight: 900; }
+    .nodvane-title span { display: block; margin-top: 3px; color: var(--text-muted); font-size: .75rem; }
+    .nodvane-chips { display: flex; gap: 7px; flex-wrap: wrap; }
+    .nodvane-chips span {
+      padding: 5px 10px; border: 2px solid var(--border-light); border-radius: 999px;
+      color: var(--accent); font-size: .68rem; font-weight: 900; letter-spacing: .04em;
+    }
+    .nodvane-preview { position: relative; margin-top: 16px; }
+    .nodvane-track {
+      display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+      padding: 4px 19% 10px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    }
+    .nodvane-track::-webkit-scrollbar { display: none; }
+    .nodvane-slide { flex: 0 0 62%; max-width: 300px; scroll-snap-align: center; }
+    .nodvane-phone {
+      aspect-ratio: 9 / 16; border: 2px solid var(--border-light); border-radius: 20px;
+      background: #0d1117; color: #e8f6ff; padding: 14px 12px; overflow: hidden;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .nodvane-phone .ph-bar { height: 26px; border-radius: 7px; background: #1b2635; display:flex; align-items:center; gap:8px; padding: 0 10px; font-size:.68rem; font-weight:900; letter-spacing:.06em; }
+    .nodvane-phone .ph-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); flex:0 0 auto; }
+    .nodvane-row { display: flex; align-items: center; gap: 9px; }
+    .nodvane-ava { width: 30px; height: 30px; border-radius: 50%; flex: 0 0 auto; }
+    .nodvane-lines { flex: 1; min-width: 0; }
+    .nodvane-lines i { display: block; height: 8px; border-radius: 4px; background: #a9c2d4; }
+    .nodvane-lines i + i { margin-top: 6px; height: 6px; background: #52687c; }
+    .nodvane-banner { height: 64px; border-radius: 10px; background: linear-gradient(120deg,#26468c,#00a7c2); }
+    .nodvane-ava-lg { width: 52px; height: 52px; border-radius: 50%; background: #f0c8aa; border: 3px solid var(--accent); margin-top: -34px; margin-left: 6px; }
+    .nodvane-box { border: 2px solid #22364d; border-radius: 9px; padding: 10px; font-size: .7rem; font-weight: 900; }
+    .nodvane-box .bar { height: 7px; border-radius: 4px; background: #2a415a; margin-top: 8px; overflow: hidden; }
+    .nodvane-box .bar i { display: block; height: 100%; background: var(--accent); }
+    .nodvane-nav { margin-top: auto; display: flex; justify-content: space-around; padding-top: 8px; }
+    .nodvane-nav i { width: 11px; height: 11px; border-radius: 50%; background: #52687c; }
+    .nodvane-nav i.on { background: var(--accent); }
+    .nodvane-arrow {
+      position: absolute; top: 44%; z-index: 2; width: 40px; height: 40px;
+      border: 2px solid var(--border-light); border-radius: 50%;
+      background: var(--bg-card); color: var(--accent); font-size: 1.25rem; font-weight: 900;
+      cursor: pointer; line-height: 1;
+    }
+    .nodvane-arrow:hover { background: var(--accent); color: var(--bg); }
+    .nodvane-arrow--prev { left: 2px; }
+    .nodvane-arrow--next { right: 2px; }
+    .nodvane-dots { display: flex; justify-content: center; gap: 9px; margin-top: 2px; }
+    .nodvane-dots button {
+      width: 11px; height: 11px; padding: 0; border: 0; border-radius: 50%;
+      background: var(--border-light); cursor: pointer;
+    }
+    .nodvane-dots button[aria-current="true"] { background: var(--accent); }
+    .nodvane-download {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%; min-height: 54px; margin-top: 14px; padding: 13px 16px;
+      border: 2px solid var(--accent); border-radius: 1px;
+      background: var(--accent); color: #04121a;
+      font-size: .92rem; font-weight: 900; letter-spacing: .03em; text-decoration: none;
+    }
+    .nodvane-download[aria-disabled="true"] {
+      background: transparent; color: var(--text-muted);
+      border-color: var(--border-light); cursor: not-allowed;
+    }
+    @media (max-width: 640px) {
+      .nodvane-card { padding: 15px 12px 13px; }
+      .nodvane-slide { flex-basis: 72%; }
+      .nodvane-track { padding-inline: 14%; }
+      .nodvane-arrow { width: 36px; height: 36px; }
+    }
+
     .edit-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -600,7 +678,28 @@
               <a class="project-link" href="https://senshiner.github.io/tulung/" target="_blank" rel="noopener noreferrer"><i class="ri-tools-line" aria-hidden="true"></i><span class="project-copy"><strong>Tulung</strong><span>Alat pembantu open source.</span></span><i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
               <a class="project-link" href="https://sender-chat-nine.vercel.app/" target="_blank" rel="noopener noreferrer"><i class="ri-robot-2-line" aria-hidden="true"></i><span class="project-copy"><strong>AiChatBot</strong><span>AI project chat</span></span><i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
               <a class="project-link" href="https://budget-picker-jkt.vercel.app/" target="_blank" rel="noopener noreferrer"><i class="ri-wallet-3-line" aria-hidden="true"></i><span class="project-copy"><strong>Budget Picker JKT</strong><span>Web app pilihan budget Jakarta</span></span><i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
-              <div class="project-link"><i class="ri-smartphone-line" aria-hidden="true"></i><span class="project-copy"><strong>Nodvane</strong><span>Aplikasi Android, APK segera</span></span></div>
+              <article class="nodvane-card" aria-label="Nodvane">
+                <div class="nodvane-head">
+                  <img class="nodvane-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAL20lEQVR42u2de3BV1fXHP+fcc+69ISGBQBJCJEASQB4BeQkCPwPKI0gQk/ISqEhbFGeEUVpHxk7n9/t15je1lWoZGbRYqqkpYEiBAgEiz1LQBBATBEwQSJA8IAkQnrnn/fsjhGJFyeNeAnZ//03umnPXZ5+991prr32lmF5POAi1mGThAgFAABASAAQAIQFAABASAAQAIQFAABASAASAlpBt25imFTD7pmlh27YA8O9yHAefTye0dTBxXWLw+XQsy3+Osiwb3TDo3TOO9u3a4tN0HOfeSAIrLf0AumEgSzIp40bwyoIf0ykmihUZG1j+wToqqy/g9biRJKnJYDVNJ7ZTNJOfHIXqsgkKasXhL0+zZds+NE3H7VZb9PtLLVUPsCwL3TDpn9iDn784k/Gjh33j76dKynjrnVWs27QLTdPxeNyNsq/pBq1DWjHpiSQSOkexdsNWcvfn0zokmNQnx9I3sTebd+SRd/AIsiyhuFz/GQBsx0Hz6cRER/DCTyfzzPQJBLfyfuf/783N5423M/gkrwCXy4WifL+jDNNEliSSRgxk1PCH2PfJfrJzdqPrBm63WjfdaRqxMdE8PfVJWoWEkfX3nZwsLsXtVpFl6YcLwKfpBAd5mZY2hgXPT+eBjpEN+pxhmGSu386SP67m5KkzeDxuZFn+1gKuGyZ9esaTOiGJ8vJSPsraRFX1RTy3mcYsy8IwTQb0682U1CcoP3eJtZt2cbHmMm6PG+mHBMAwTBwcRo0YxCvzZzGof68m2ak+X8M77/+N9JWbuHjpCl6vBxwHTTfoENmOyZMeIyRIYdWaDRQWnboxouU7PJuBy+Vi7OMjeCxpOJ8c/JJtu/OwTAtVVe5/ALZtE9/1AV5+YQZPTUi6o0MaomNFxSxemsG2XXkAjB89jAF949m0eTt79h1AkiQUpeHOcwBN02gbFsqUtPEkxCeQtXE3RV+V+OV5WwyAbTt4vW62rFlCj4TOfref+uNXUBWFfr1ieWvpn/FpOh63u1nPq+k63eJieXnBXF5fksHly9cCui4EPA5wyTKtgjwBse31evB43BzKP0JtrdYs5wPIskSQ18PJ4q8przjXbHv3TCBm24F5yRzHwXEcFEVpcqxw20HjciHL8l0J1kQuSKQiBAAhAUAAEBIABAAhAUAACIj8GST9u11Jqsts+jNosm37rpUuAw4gkF/GMExM0+bB7nHIsoRhmM2OrH0+jYj24URHRQS0Pn0z6g6N6PY/gUoTmKaJbpgc/PxLYh/oQJfYaL/YLquo5NdvrCA7Zx+nS8/So3sCP5o4murz5yktP4skyY1OoOm6gaoqpE4cw7Qpk1iX/U+KTpzGcRxcshywtzggAOqrTxPHP8rUSY9RcrqCt95dxYlTZ+jZvSvhbUObZLe2VmNFxgbmLXydL44WsXBuMiMGd+Mvmds5WlTK1NTxDB7Qi1MlZ7h48RIul+uOjjNNC9M0eWRIf+b9bBaXrhq8+/46Itq14b9fnYtbVSk8XoJpWrgCULb0azraNOvm4qGDExk7cjCHPs/nk9xDTEoZQ/vIKFb/bRvVF2p44SeTef7ZNNqEhTTYds6OXP7vzQ84VniCKSlDeOmn40joEgXAya8rWbIih6zsA/Tv15NJycPIL/iC9Zu2ce1a7W3rybZto+kG3eJieXrqkxiWTEbmVhSXzM9fnMXMKck3P5ezM5fFSzM4VFCIqip+rR/7BYBtO+i6Qbf4TqSljOTSpfN8lJVNeUUlqqpgGCa9eyYwNW0CFy75WLX2Y8LbhrHopdmkTRyF63uKHscKT/GbJX8hO2cvQwfE8+oLKQwbmIBtOxg35mhFceGSZT49dILfvrOJg4dPMzF5BAP7JpC9dQd79u6/WaS5WXxpE8bUtPF07RpH5vqdnCopZc7Micx/bhpREeHfeo7rtT4+/Ggzy1ZkUVpWeaMsKrUsAMcBTddpFx5G6oSRRIaHkLUum4IjRaiqissl3/J2mDhA0vDBJI8dxcGCr9j88T6GDk7klwvn8PDA3t+wXX2+hqV/WsPy9PVEhgfzi+ef4KlxA/G4FTT99outx62gGxbrcz5j8fLNXL5qMHPyOEJDVFav2cjRwhN4PW6SR/8XIx8dzq59+ezcc4AxI4ew6OXZJPZKaMD6U8XS9zJZmZXDteu1eNxumrM8NBmAbpi4VYUxo4Yw+KHubN/5T3b841Mc2/neWqqm6QQHB/FUymgSE/uwces+Dh/9imlpY/nFi7OIigzno7Xb+O2SD6mpqeG5WY/xs+lJRLYLxacZd9xuSpKE16NSdeEKf1q1m/dW7qJDhyimpz7OhQtVhLdpw5mzNWSu207XztG8tnDOt47ENESHCgpZvDSDHf84ANDk+nGTAOiGyYB+DzJhzCMUFhaxbkMOl69ca/DZnfoDUzEdI5n+oxSCQ9uyck0OtmMTEx3JZwWFTBzdn4Vzk+mZ0BFdN7EauZV1yTJut0LhyXJ+v3wrm3cVMHRQX0rLznLl6nVemjed2TNSaBXkbdZOb8OWPby5bCXHiorxNOGQV6MBmKbFM09PICxY5a+r11NyprzJp9csy8YwDfr1eZAZUyexJ/cIuQcO8+7rcxg9ojfOLfN8U6UqLmRZYtveo8xb9GeGDOrHH37zMjHRkX5bSK9cvcbvlnzI8vR1jX4TGh2IKYqLzjERvP1uOmUV5wjyepq8R3a5ZLweD/lfFPJBxhp6de9KdGQbHn24B6ZhNdv5AIZpYRgWjz7cg8j2YQwd1MevzgdoHRLM6JFDcGj8bC43bf43UBXFb/tiVVGQZRnDNHEcB72ZEe13TZt1wWFgolvdMEQyTiTjhAQAAUBIABAAhAQAAUBIAPjBAnCrKoZpYln+iSoN08S2bdQbp5zdAehMcavKjZpAYJrx3Kp6dwCYpsXpsirmz5tNTHQUtT6tyScSLMvGp2k8lPggz86awrHjxVRU1rBnfxGK6kL1g7NUxYWqutizv4jK6kvkHjxCWUWlX51/5eo1tu/OQ2pCZ1mja8KyLPNZQSGGBTOmTqRTx0hOnCzh+nVfg0dXfTo6ukN7nnt2Gol9+5K+agtV5y8S37UTy9Jz+Kr4HD3io4mObINjO42G7JJlvB6V48Vnee13WSxevoXBAxL5+kwF76WvR3HJ9O4Z16w+sPp09PxXF7Nlx6dN6jkWBZn7sSDzrxEgSpItVpK8VaIo38IAbl2gxbGUFgRwc33QDbxeD+PHDCOxZxw5O/LIO3SU1AlJvDL/GRLiHmiS3dpajfTV2by5bCW65mPBT8YhyxJvv/8xISGhzJoylmtXa1iZuZGy8nO37ZC/3aCxbYtHhvRnUso4jh0/w9qNu0jsFc/c2als25XHhi17sG07IBd7BKxP2HGcurOakkT/xO68tnAOScMH+MV2WUUlb72zmr9mbkWSJaanjaFLTDsy127i88NfoirfXH8aOmg8HjcpyaMYOmQQG7buI++zI8iyfDOGCIQC3qgd5HWz4+/L6BLb0e/2Jz+7CFVRiI8NZ8mydCRJbva2UtN0oiLb8atFC3hj6WpqLl25vxu1ZVkOWLu/qiooikzh8VPYd9j+Nmg0ShJer4eq6gtUnKsKWNR813NBgWp4rmvUpkGHcO+VQSOScSIbKiQACABCAoAAICQACABCdwVAoEL5ukZtqa7W4Mdgz7Lq7pgOVP7nrgKwbJvrtVpAbPt8GpqmM+ChPgQFedB0vVn2bNuh1qcR3zWWjtFRzbbXEAWsUbt+hBqGyd7cfNqEtqZHt85+GVXHiop59X+XsvfTfErLK4mIiGDmtBR0TaO45AyO4zQqlVBfpAltHcwzM55izOOjWLV2O+UVlff3tZX1Ehe3tjCAm1OGuLq4ZQGAuLy7xQHcOgLF9fUtCKBe9T/gkPz4I+IHHFpKdY4yaN8ujPC2YRw/8TWqqjS6rvvdb5uNZVsk9kqgqrqG8rNVeNzqXdnn3xcAbl1IbdsJWCnQNC1kWbpr1a6GSOEeUl0pMIBfVnFxr0nkggQAAUBIABAAhAQAAUBIABAAhAQAAUBIAPjP0f8DbrqhpIQJihoAAAAASUVORK5CYII=" alt="" width="52" height="52" />
+                  <span class="nodvane-title"><strong>Nodvane</strong><span>Aplikasi Android</span></span>
+                  <span class="nodvane-chips"><span>v0.8.13</span><span>16,5 MB</span><span>arm64</span></span>
+                </div>
+                <div class="nodvane-preview">
+                  <button class="nodvane-arrow nodvane-arrow--prev" type="button" data-nodvane-prev aria-label="Preview sebelumnya">&#8249;</button>
+                  <div class="nodvane-track" data-nodvane-track tabindex="0" aria-label="Preview Nodvane, geser untuk melihat layar lain">
+                    <div class="nodvane-slide"><div class="nodvane-phone" aria-label="Layar daftar chat"><div class="ph-bar"><span class="ph-dot"></span>CHAT</div><div class="nodvane-row"><span class="nodvane-ava" style="background:#00e5ff"></span><span class="nodvane-lines"><i style="width:82%"></i><i style="width:54%"></i></span></div><div class="nodvane-row"><span class="nodvane-ava" style="background:#7a5adc"></span><span class="nodvane-lines"><i style="width:68%"></i><i style="width:40%"></i></span></div><div class="nodvane-row"><span class="nodvane-ava" style="background:#f0a03c"></span><span class="nodvane-lines"><i style="width:76%"></i><i style="width:48%"></i></span></div><div class="nodvane-row"><span class="nodvane-ava" style="background:#50c88c"></span><span class="nodvane-lines"><i style="width:60%"></i><i style="width:32%"></i></span></div><div class="nodvane-row"><span class="nodvane-ava" style="background:#e05a8a"></span><span class="nodvane-lines"><i style="width:72%"></i><i style="width:44%"></i></span></div><div class="nodvane-nav"><i class="on"></i><i></i><i></i><i></i></div></div></div>
+                    <div class="nodvane-slide"><div class="nodvane-phone" aria-label="Layar profil"><div class="ph-bar"><span class="ph-dot"></span>PROFIL</div><div class="nodvane-banner"></div><div class="nodvane-ava-lg"></div><span class="nodvane-lines"><i style="width:64%"></i><i style="width:42%"></i></span><div class="nodvane-box">Gaya nama</div><div class="nodvane-box">Dekorasi avatar</div><div class="nodvane-box">Nameplate</div><div class="nodvane-nav"><i></i><i class="on"></i><i></i><i></i></div></div></div>
+                    <div class="nodvane-slide"><div class="nodvane-phone" aria-label="Layar aktivitas"><div class="ph-bar"><span class="ph-dot"></span>AKTIVITAS</div><div class="nodvane-box">Berjalan<div class="bar"><i style="width:72%"></i></div></div><div class="nodvane-box">Tinjau<div class="bar"><i style="width:40%"></i></div></div><div class="nodvane-box">Selesai<div class="bar"><i style="width:100%"></i></div></div><div class="nodvane-nav"><i></i><i></i><i class="on"></i><i></i></div></div></div>
+                  </div>
+                  <button class="nodvane-arrow nodvane-arrow--next" type="button" data-nodvane-next aria-label="Preview berikutnya">&#8250;</button>
+                  <div class="nodvane-dots" data-nodvane-dots>
+                    <button type="button" aria-label="Layar daftar chat"></button>
+                    <button type="button" aria-label="Layar profil" aria-current="true"></button>
+                    <button type="button" aria-label="Layar aktivitas"></button>
+                  </div>
+                </div>
+                <span class="nodvane-download" aria-disabled="true" title="APK belum diterbitkan"><i class="ri-download-2-line" aria-hidden="true"></i>Unduh APK &middot; segera</span>
+              </article>
             </div>
           </section>
           <section class="work-section" aria-labelledby="univTitle">
@@ -718,6 +817,43 @@
         button.addEventListener('click', function () {
           showTab(button.getAttribute('data-tab'));
         });
+      });
+    }());
+
+    (function () {
+      var track = document.querySelector('[data-nodvane-track]');
+      if (!track) return;
+      var slides = Array.prototype.slice.call(track.children);
+      var dots = Array.prototype.slice.call(document.querySelectorAll('[data-nodvane-dots] button'));
+      function go(i, instant) {
+        i = Math.max(0, Math.min(slides.length - 1, i));
+        var left = track.scrollLeft + slides[i].getBoundingClientRect().left
+          - track.getBoundingClientRect().left - (track.clientWidth - slides[i].offsetWidth) / 2;
+        track.scrollTo({ left: left, behavior: instant ? 'auto' : 'smooth' });
+      }
+      function current() {
+        var mid = track.scrollLeft + track.clientWidth / 2, best = 0, dist = Infinity;
+        slides.forEach(function (el, i) {
+          var d = Math.abs(el.offsetLeft + el.offsetWidth / 2 - mid);
+          if (d < dist) { dist = d; best = i; }
+        });
+        return best;
+      }
+      function sync() {
+        var i = current();
+        dots.forEach(function (d, j) { d.setAttribute('aria-current', String(i === j)); });
+      }
+      document.querySelector('[data-nodvane-prev]').addEventListener('click', function () { go(current() - 1); });
+      document.querySelector('[data-nodvane-next]').addEventListener('click', function () { go(current() + 1); });
+      dots.forEach(function (d, i) { d.addEventListener('click', function () { go(i); }); });
+      track.addEventListener('scroll', function () { window.requestAnimationFrame(sync); }, { passive: true });
+      var centered = false;
+      function centerOnce() { if (!centered && track.clientWidth) { centered = true; go(1, true); sync(); } }
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (e) { if (e[0].isIntersecting) centerOnce(); }).observe(track);
+      }
+      document.querySelector('[data-tab="works"]').addEventListener('click', function () {
+        window.requestAnimationFrame(centerOnce);
       });
     }());
   </script>
