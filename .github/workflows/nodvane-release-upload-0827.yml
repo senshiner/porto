@@ -1,0 +1,29 @@
+name: nodvane-release-upload-0827
+on:
+  workflow_dispatch:
+    inputs:
+      apk_url:
+        required: true
+        type: string
+      apk_sha256:
+        required: true
+        type: string
+      manifest_b64:
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download and verify APK
+        run: |
+          curl -fL "${{ inputs.apk_url }}" -o Nodvane_0.8.27_arm64.apk
+          echo "${{ inputs.apk_sha256 }}  Nodvane_0.8.27_arm64.apk" | sha256sum -c -
+          printf '%s' "${{ inputs.manifest_b64 }}" | base64 -d > nodvane-latest.json
+          ls -lh Nodvane_0.8.27_arm64.apk nodvane-latest.json
+      - name: Upload release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload v0.8.27 Nodvane_0.8.27_arm64.apk nodvane-latest.json --repo senshiner/porto --clobber
