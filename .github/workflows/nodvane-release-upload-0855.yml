@@ -1,0 +1,18 @@
+name: nodvane-release-upload-0855
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: tmp-nodvane-0855-apk
+      - name: Verify and upload release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "cc2f385a72d910f16df4be5231aeae313c4ddc8f251a3268130e56d8ddb54454  Nodvane_0.8.55_arm64.apk" | sha256sum -c -
+          printf '%s' 'ewogICJwYXlsb2FkIjogImV3b2dJQ0oyWlhKemFXOXVJam9nSWpBdU9DNDFOU0lzQ2lBZ0ltNXZkR1Z6SWpvZ0lsQmxjbUpoYVd0aGJpQnJaV0Z0WVc1aGJpQmhhM1Z1TENCemVXNWpMQ0JRY21WdGFYVnRMQ0JrWVc0Z2MyVnphU0lzQ2lBZ0luQjFZa1JoZEdVaU9pQWlNakF5Tnkwd01TMHdNbFF4TlRvME56b3dNRm9pTEFvZ0lDSmhibVJ5YjJsa0lqb2dld29nSUNBZ0luVnliQ0k2SUNKb2RIUndjem92TDJkcGRHaDFZaTVqYjIwdmMyVnVjMmhwYm1WeUwzQnZjblJ2TDNKbGJHVmhjMlZ6TDJSdmQyNXNiMkZrTDNZd0xqZ3VOVFV2VG05a2RtRnVaVjh3TGpndU5UVmZZWEp0TmpRdVlYQnJJaXdLSUNBZ0lDSnphR0V5TlRZaU9pQWlZMk15WmpNNE5XRTNNbVE1TVRCbU1UWmtaalJpWlRVeU16RmhaV0ZsTXpFell6UmtaR000WmpJMU1XRXpNalk0TVRNd1pUVTJaRGhrWkdJMU5EUTFOQ0lzQ2lBZ0lDQWljMmw2WlNJNklERTNNRGMyTVRVeExBb2dJQ0FnSW1acGJHVnVZVzFsSWpvZ0lrNXZaSFpoYm1WZk1DNDRMalUxWDJGeWJUWTBMbUZ3YXlJS0lDQjlMQW9nSUNKaWJHOWphMlZrVEdsalpXNXpaVWxrY3lJNklGdGRDbjBLIiwKICAic2lnbmF0dXJlIjogIjBobVV3UkVIQktyWDBvRGZxT0RLWmREeF9OLU03SGEtbHJobmhwaFNzcXpfYnkwSG9teEZwR3JodFFRQmx5WEozVFJzM1dDMUxJeERDeGsyWC1DRER3Igp9Cg==' | base64 -d > nodvane-latest.json
+          gh release upload v0.8.55 Nodvane_0.8.55_arm64.apk nodvane-latest.json --repo senshiner/porto --clobber
