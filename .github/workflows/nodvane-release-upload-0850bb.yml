@@ -1,0 +1,19 @@
+name: nodvane-release-upload-0850b
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: tmp-nodvane-0850-apk
+      - name: Verify and upload release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "a6b90073c0adeaa91cf6809af980c3154d898d0f3b53691ba399631795b801a3  Nodvane_0.8.50_arm64.apk" | sha256sum -c -
+          printf '%s' 'ewogICJwYXlsb2FkIjogImV5SjJaWEp6YVc5dUlqb2lNQzQ0TGpVd0lpd2libTkwWlhNaU9pSlRhR1ZsZENCRVpXdHZjbUZ6YVNCa1lXNGdUbUZ0WlhCc1lYUmxJR1JwYzJGdFlXdGhiaUJCZG1GMFlYSXNJSE41Ym1NZ2JHOXJZV3dnWkdsd1pYSmlZV2xyYVM0aUxDSndkV0pFWVhSbElqb2lNakF5Tnkwd01TMHdNbFF4TVRvMU1Eb3hPRm9pTENKaGJtUnliMmxrSWpwN0luVnliQ0k2SW1oMGRIQnpPaTh2WjJsMGFIVmlMbU52YlM5elpXNXphR2x1WlhJdmNHOXlkRzh2Y21Wc1pXRnpaWE12Wkc5M2JteHZZV1F2ZGpBdU9DNDFNQzlPYjJSMllXNWxYekF1T0M0MU1GOWhjbTAyTkM1aGNHc2lMQ0p6YUdFeU5UWWlPaUpoTm1JNU1EQTNNMk13WVdSbFlXRTVNV05tTmpnd09XRm1PVGd3WXpNeE5UUmtPRGs0WkRCbU0ySTFNelk1TVdKaE16azVOak14TnprMVlqZ3dNV0V6SWl3aWMybDZaU0k2TVRjd016VXdOemtzSW1acGJHVnVZVzFsSWpvaVRtOWtkbUZ1WlY4d0xqZ3VOVEJmWVhKdE5qUXVZWEJySW4wc0ltSnNiMk5yWldSTWFXTmxibk5sU1dSeklqcGJYWDA9IiwKICAic2lnbmF0dXJlIjogImlpNjQ0X0hUY3laUU5DY3lrTDlZSzBDY2FZM1lOUGpkaEtleGtMSHlpVjlBMTNVd1p3amp3RFFtYm9fck1xa1hXY0U0MTUwTTZsYk9idkN3bWNKVkNnIgp9Cg==' | base64 -d > nodvane-latest.json
+          gh release view v0.8.50 --repo senshiner/porto >/dev/null 2>&1 || gh release create v0.8.50 --repo senshiner/porto --title "Nodvane 0.8.50" --notes "Ghosting editor Profil dan Gaya nama diperbaiki."
+          gh release upload v0.8.50 Nodvane_0.8.50_arm64.apk nodvane-latest.json --repo senshiner/porto --clobber
