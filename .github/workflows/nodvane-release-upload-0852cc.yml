@@ -1,0 +1,19 @@
+name: nodvane-release-upload-0852c
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: tmp-nodvane-0852-apk
+      - name: Verify and upload release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "1e9e82fa3538cf31598611b4649264cf72b55f5a1170b5c42d5db4f32cbbcd39  Nodvane_0.8.52_arm64.apk" | sha256sum -c -
+          printf '%s' 'ewogICJwYXlsb2FkIjogImV5SjJaWEp6YVc5dUlqb2lNQzQ0TGpVeUlpd2libTkwWlhNaU9pSlFjbTltYVd3Z1IyMWhhV3dnYkdGcGJpQjBZVzF3YVd3Z1pHVm1ZWFZzZEN3Z2RHbGtZV3NnWW05amIzSWdaR0Z5YVNCaGEzVnVJSE5sWW1Wc2RXMXVlV0V1SWl3aWNIVmlSR0YwWlNJNklqSXdNamN0TURFdE1ESlVNVEk2TXpjNk5USmFJaXdpWVc1a2NtOXBaQ0k2ZXlKMWNtd2lPaUpvZEhSd2N6b3ZMMmRwZEdoMVlpNWpiMjB2YzJWdWMyaHBibVZ5TDNCdmNuUnZMM0psYkdWaGMyVnpMMlJ2ZDI1c2IyRmtMM1l3TGpndU5USXZUbTlrZG1GdVpWOHdMamd1TlRKZllYSnROalF1WVhCcklpd2ljMmhoTWpVMklqb2lNV1U1WlRneVptRXpOVE00WTJZek1UVTVPRFl4TVdJME5qUTVNalkwWTJZM01tSTFOV1kxWVRFeE56QmlOV00wTW1RMVpHSTBaak15WTJKaVkyUXpPU0lzSW5OcGVtVWlPakUzTURNMU1EYzVMQ0ptYVd4bGJtRnRaU0k2SWs1dlpIWmhibVZmTUM0NExqVXlYMkZ5YlRZMExtRndheUo5TENKaWJHOWphMlZrVEdsalpXNXpaVWxrY3lJNlcxMTkiLAogICJzaWduYXR1cmUiOiAiUDl4d0REaTNseFZQZmlkWXBDY013Yzh2Z0QzaU1VMFhaUlFxV0ZRVm1tSGUyb3NmeGlzWTNpX3NtdXJvSlgyV2s1ZVdEQk4xbGNSRWE1ZTVQWFFEQlEiCn0K' | base64 -d > nodvane-latest.json
+          gh release view v0.8.52 --repo senshiner/porto >/dev/null 2>&1 || gh release create v0.8.52 --repo senshiner/porto --title "Nodvane 0.8.52" --notes "Profil Gmail lain tampil default, tidak bocor dari akun sebelumnya."
+          gh release upload v0.8.52 Nodvane_0.8.52_arm64.apk nodvane-latest.json --repo senshiner/porto --clobber
