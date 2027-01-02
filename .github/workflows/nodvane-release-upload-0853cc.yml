@@ -1,0 +1,19 @@
+name: nodvane-release-upload-0853c
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: tmp-nodvane-0853-apk
+      - name: Verify and upload release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "039d308901e5a44d1bade5aa5f497813d7ddf62e182d1ccdc10ce5e49a93cd8b  Nodvane_0.8.53_arm64.apk" | sha256sum -c -
+          printf '%s' 'ewogICJwYXlsb2FkIjogImV5SjJaWEp6YVc5dUlqb2lNQzQ0TGpVeklpd2libTkwWlhNaU9pSlRaWE5wSUd4dmEyRnNJSEJwYm1SaGFDQnJaU0JsYldGcGJDQndaWEowWVcxaElHMWhibUVnY0hWdUlHSnBiR0VnYzJGMlpTQndaVzFwYkdscklHeGhiV0VnYzNWa1lXZ2dkR2xrWVdzZ1lXUmhMaUlzSW5CMVlrUmhkR1VpT2lJeU1ESTNMVEF4TFRBeVZERXpPakF5T2pJNVdpSXNJbUZ1WkhKdmFXUWlPbnNpZFhKc0lqb2lhSFIwY0hNNkx5OW5hWFJvZFdJdVkyOXRMM05sYm5Ob2FXNWxjaTl3YjNKMGJ5OXlaV3hsWVhObGN5OWtiM2R1Ykc5aFpDOTJNQzQ0TGpVekwwNXZaSFpoYm1WZk1DNDRMalV6WDJGeWJUWTBMbUZ3YXlJc0luTm9ZVEkxTmlJNklqQXpPV1F6TURnNU1ERmxOV0UwTkdReFltRmtaVFZoWVRWbU5EazNPREV6WkRka1pHWTJNbVV4T0RKa01XTmpaR014TUdObE5XVTBPV0U1TTJOa09HSWlMQ0p6YVhwbElqb3hOekF6TlRBM09Td2labWxzWlc1aGJXVWlPaUpPYjJSMllXNWxYekF1T0M0MU0xOWhjbTAyTkM1aGNHc2lmU3dpWW14dlkydGxaRXhwWTJWdWMyVkpaSE1pT2x0ZGZRIiwKICAic2lnbmF0dXJlIjogIlZ6TGF3Ty1MWm5jUzFSZk9wUkZzM3Y5MU5lVjZ1TkQwZGlWRW0taUtMNzdobVctRWdTdTR6a0RVZ2VfX2Fvd2FfZnNMVTFxbXdpWFVKUFlkaW9BVkJnIgp9Cg==' | base64 -d > nodvane-latest.json
+          gh release view v0.8.53 --repo senshiner/porto >/dev/null 2>&1 || gh release create v0.8.53 --repo senshiner/porto --title "Nodvane 0.8.53" --notes "Sesi lokal pindah ke email pertama mana pun bila save pemilik lama sudah tidak ada."
+          gh release upload v0.8.53 Nodvane_0.8.53_arm64.apk nodvane-latest.json --repo senshiner/porto --clobber
