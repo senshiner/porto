@@ -1,0 +1,19 @@
+name: nodvane-release-upload-0851b
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: tmp-nodvane-0851-apk
+      - name: Verify and upload release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "c3cf24dd68aec09cf647246892d9cc33d7c6551650126a5571fbb84a5c8d4453  Nodvane_0.8.51_arm64.apk" | sha256sum -c -
+          printf '%s' 'ewogICJwYXlsb2FkIjogImV5SjJaWEp6YVc5dUlqb2lNQzQ0TGpVeElpd2libTkwWlhNaU9pSlRlVzVqSUd4dmEyRnNJR1JoYmlCMGIyMWliMndnZEdsMGFXc2dkR2xuWVNCRGFHRjBJRUZuWlc1MElHUnBjR1Z5WW1GcGEya3VJaXdpY0hWaVJHRjBaU0k2SWpJd01qY3RNREV0TURKVU1USTZNRGc2TlRsYUlpd2lZVzVrY205cFpDSTZleUoxY213aU9pSm9kSFJ3Y3pvdkwyZHBkR2gxWWk1amIyMHZjMlZ1YzJocGJtVnlMM0J2Y25SdkwzSmxiR1ZoYzJWekwyUnZkMjVzYjJGa0wzWXdMamd1TlRFdlRtOWtkbUZ1WlY4d0xqZ3VOVEZmWVhKdE5qUXVZWEJySWl3aWMyaGhNalUySWpvaVl6TmpaakkwWkdRMk9HRmxZekE1WTJZMk5EY3lORFk0T1RKa09XTmpNek5rTjJNMk5UVXhOalV3TVRJMllUVTFOekZtWW1JNE5HRTFZemhrTkRRMU15SXNJbk5wZW1VaU9qRTNNRE0xTURjNUxDSm1hV3hsYm1GdFpTSTZJazV2WkhaaGJtVmZNQzQ0TGpVeFgyRnliVFkwTG1Gd2F5SjlMQ0ppYkc5amEyVmtUR2xqWlc1elpVbGtjeUk2VzExOSIsCiAgInNpZ25hdHVyZSI6ICJKd2h1ZFFHT2pEUFZ2cEl5T2pHZnBlOWFQaWZ3cXFrRlJWMTdvZUZZRmpjb3REU0QxcG14bGZLcitDai8zU1EwSlkxamg1VFI5ZEM4YXRsOW9qMzNBUT09Igp9Cg==' | base64 -d > nodvane-latest.json
+          gh release view v0.8.51 --repo senshiner/porto >/dev/null 2>&1 || gh release create v0.8.51 --repo senshiner/porto --title "Nodvane 0.8.51" --notes "Sync lokal dan tombol titik tiga Chat Agent diperbaiki."
+          gh release upload v0.8.51 Nodvane_0.8.51_arm64.apk nodvane-latest.json --repo senshiner/porto --clobber
